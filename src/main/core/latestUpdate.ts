@@ -21,7 +21,7 @@ import { logScope } from './launcherLog'
 
 const updateLog = logScope('self-update')
 
-export type LatestProgress = (done: number, total: number) => void
+export type LatestProgress = (done: number, total: number, text?: string) => void
 
 /** 远端 latest.json 的结构（notes 可为数组或字符串，url 缺省时按版本拼 Release 地址） */
 interface LatestJson {
@@ -124,10 +124,31 @@ export async function installLatestUpdate(info: LatestUpdateInfo, progress?: Lat
   fs.mkdirSync(path.dirname(dest), { recursive: true })
   fs.rmSync(dest, { force: true })
   const size = info.size || await headSize(info.url)
-  await downloadUpdatePayload(
-    { urls: updateDownloadCandidates(info.url, getSettings()), dest, sha256: info.sha256, size: size || undefined },
-    (done, total) => progress?.(done, total)
-  )
+  progress?.(0, size, '正在选择下载线路…')
+  const controller = new AbortController()
+  // 无进展看门狗：连接被墙或线路挂住时 60 秒内必定退出并给出明确原因，不会无限停在“准备更新”
+  let last = Date.now()
+  let seen = -1
+  const watchdog = setInterval(() => {
+    if (Date.now() - last >= 60_000) controller.abort(new Error('更新下载超时：60 秒没有收到数据，请检查网络后重试'))
+  }, 5_000)
+  try {
+    await downloadUpdatePayload(
+      { urls: updateDownloadCandidates(info.url, getSettings()), dest, sha256: info.sha256, size: size || undefined },
+      (done, total) => {
+        if (done !== seen) {
+          seen = done
+          last = Date.now()
+        }
+        const mb = (bytes: number) => (bytes / 1048576).toFixed(1)
+        progress?.(done, total || size, `正在下载更新 ${mb(done)} MB / ${mb(total || size)} MB`)
+      },
+      controller.signal
+    )
+  } finally {
+    clearInterval(watchdog)
+  }
+  progress?.(size, size, '正在校验更新包…')
   const stat = fs.statSync(dest)
   const release = { version: info.version, publishedAt: '', body: info.notes, assetUrl: info.url, assetSize: stat.size, assetName }
   const transaction: UpdateTransaction = {
@@ -143,6 +164,7 @@ export async function installLatestUpdate(info: LatestUpdateInfo, progress?: Lat
   }
   await validateUpdatePayload(transaction)
   atomicUpdateJson(updateMarker(path.resolve(exe)), transaction)
+  progress?.(stat.size, stat.size, '正在替换启动器并重启…')
   updateLog.info(`开始替换启动器 exe：${info.version}`)
   await applyUpdateOnStartup()
   // applyUpdateOnStartup 已在替换助手启动后退出进程；走到这里说明助手启动失败

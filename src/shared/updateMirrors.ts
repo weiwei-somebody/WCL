@@ -1,7 +1,10 @@
 /** Update mirrors rewrite only public release URLs; credentials never belong in a source. */
 export const UPDATE_MIRRORS = [
-  { label: 'ghproxy.net', url: 'https://ghproxy.net/' },
+  { label: 'ghproxy.imciel.com', url: 'https://ghproxy.imciel.com/' },
+  { label: 'ghfile.geekertao.top', url: 'https://ghfile.geekertao.top/' },
+  { label: 'gh-proxy.org', url: 'https://gh-proxy.org/' },
   { label: 'gh-proxy.com', url: 'https://gh-proxy.com/' },
+  { label: 'ghproxy.net', url: 'https://ghproxy.net/' },
   { label: 'ghfast.top', url: 'https://ghfast.top/' }
 ] as const
 export const UPDATE_MIRROR_PRESETS: readonly string[] = UPDATE_MIRRORS.map(source => source.url)

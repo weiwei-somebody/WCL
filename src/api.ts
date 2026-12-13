@@ -383,8 +383,8 @@ export const installLatestUpdate = (info: import('@shared/types').LatestUpdateIn
   invoke<void>(IPC.latestInstall, info)
 export const onLatestAvailable = (cb: (r: import('@shared/types').LatestUpdateInfo) => void) =>
   subscribe<import('@shared/types').LatestUpdateInfo>(IPC_EVENT.latestAvailable, cb)
-export const onLatestProgress = (cb: (r: { version: string; percent: number }) => void) =>
-  subscribe<{ version: string; percent: number }>(IPC_EVENT.latestProgress, cb)
+export const onLatestProgress = (cb: (r: { version: string; percent: number; text?: string }) => void) =>
+  subscribe<{ version: string; percent: number; text?: string }>(IPC_EVENT.latestProgress, cb)
 
 // ---------------- 桥接 MOD 实时配置面板 ----------------
 export const bridgeStatus = (versionId: string) =>

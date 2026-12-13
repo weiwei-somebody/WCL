@@ -154,12 +154,14 @@ let offLatestProgress: (() => void) | undefined
 const updateInfo = ref<LatestUpdateInfo | null>(null)
 const updateWorking = ref(false)
 const updatePercent = ref(0)
+const updatePhase = ref('')
 let updateDismissed = ''
 
 function openUpdate(info: LatestUpdateInfo): void {
   if (!info || info.version === updateDismissed) return
   updateInfo.value = info
   updatePercent.value = 0
+  updatePhase.value = ''
   updateWorking.value = false
 }
 
@@ -172,6 +174,8 @@ async function installUpdate(): Promise<void> {
   const info = updateInfo.value
   if (!info || updateWorking.value) return
   updateWorking.value = true
+  updatePercent.value = 0
+  updatePhase.value = '正在准备更新…'
   try {
     await installLatestUpdate(info)
   } catch (error) {
@@ -196,7 +200,9 @@ onMounted(async () => {
     })
     offLatest = onLatestAvailable(openUpdate)
     offLatestProgress = onLatestProgress((p) => {
-      if (p.version === updateInfo.value?.version) updatePercent.value = Math.max(0, Math.min(1, p.percent))
+      if (p.version !== updateInfo.value?.version) return
+      updatePercent.value = Math.max(0, Math.min(1, p.percent))
+      updatePhase.value = p.text ?? ''
     })
   }
   settings.applyTheme()
@@ -279,7 +285,7 @@ onMounted(async () => {
         <p class="update-line">检测到更新版本 v{{ updateInfo.version }}，是否更新？</p>
         <pre class="update-notes">{{ updateInfo.notes || '本次更新暂无说明' }}</pre>
         <p v-if="updateWorking" class="update-progress">
-          {{ updatePercent > 0 ? `正在下载更新 ${Math.round(updatePercent * 100)}%` : '正在准备更新…' }}
+          {{ updatePhase || '正在准备更新…' }}{{ updatePercent > 0 ? ` ${Math.round(updatePercent * 100)}%` : '' }}
         </p>
       </template>
       <template #footer>

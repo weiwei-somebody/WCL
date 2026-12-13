@@ -18,7 +18,7 @@ export function updateDownloadCandidates(assetUrl: string, settings: UpdateSourc
   return [...new Set(settings.updateSource === 'mirror' ? mirrors : [assetUrl, ...mirrors])]
 }
 
-export const updateProbePolicy = { bytes: 64 * 1024, timeoutMs: 4000, concurrency: 3, cacheTtlMs: 5 * 60_000, maxCacheEntries: 128 }
+export const updateProbePolicy = { bytes: 32 * 1024, timeoutMs: 3000, concurrency: 4, cacheTtlMs: 5 * 60_000, maxCacheEntries: 128 }
 export interface UpdateProbeSample { url: string; ok: boolean; headersMs: number; bodyMs: number; bytes: number }
 interface CachedProbe { at: number; sample: UpdateProbeSample }
 

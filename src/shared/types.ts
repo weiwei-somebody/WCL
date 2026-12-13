@@ -1007,7 +1007,7 @@ export const IPC_EVENT = {
   updateSlowHint: 'event:updateSlowHint', // (r: { taskId: string })  更新下载连续 30s 低于 100KB/s → 进度界面内嵌提示一次
   updateReady: 'event:updateReady', // (r: { version: string })  更新已下载校验就绪，关闭启动器时自动安装
   latestAvailable: 'event:latestAvailable', // (r: LatestUpdateInfo)  仓库 latest.json 检测到更高版本 → 弹窗
-  latestProgress: 'event:latestProgress', // (r: { version: string; percent: number })  立即更新的下载进度
+  latestProgress: 'event:latestProgress', // (r: { version: string; percent: number; text?: string })  立即更新的阶段与下载进度
   instanceMigrateProgress: 'event:instanceMigrateProgress' // (r: { done: number; total: number; text: string })  实例迁移进度
 } as const
 

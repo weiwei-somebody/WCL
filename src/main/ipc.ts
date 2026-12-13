@@ -924,8 +924,8 @@ export function registerIpc(getWin: () => BrowserWindow | null): void {
   applyUpdate.setUpdateEmitter(send)
   ipcMain.handle(IPC.latestCheck, () => latestUpdate.checkLatestJson())
   ipcMain.handle(IPC.latestInstall, (_e, info: import('../shared/types').LatestUpdateInfo) =>
-    latestUpdate.installLatestUpdate(info, (done, total) => {
-      send(IPC_EVENT.latestProgress, { version: info?.version ?? '', percent: total > 0 ? done / total : 0 })
+    latestUpdate.installLatestUpdate(info, (done, total, text) => {
+      send(IPC_EVENT.latestProgress, { version: info?.version ?? '', percent: total > 0 ? done / total : 0, text: text ?? '' })
     }))
   ipcMain.handle(IPC.updateCheck, async (_e, force?: boolean) => selfUpdate.checkLatest(force === true))
   ipcMain.handle(IPC.updateSkip, (_e, version: string) => {
