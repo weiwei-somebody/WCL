@@ -489,3 +489,38 @@ button {
   border-color: var(--ok-soft);
   color: var(--ok);
 }
+
+/* 文本溢出兜底：控件不撑破容器，按钮/标签超长省略，说明文字强制折行 */
+input,
+textarea,
+select {
+  max-width: 100%;
+}
+
+.btn,
+.tag,
+.card,
+.modal-body {
+  min-width: 0;
+}
+
+.btn {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tag {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page-note,
+.page-title,
+.modal-title,
+.drop-veil {
+  overflow-wrap: anywhere;
+}

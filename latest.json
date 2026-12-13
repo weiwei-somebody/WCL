@@ -1,11 +1,11 @@
 {
-  "version": "0.3.1",
+  "version": "0.3.2",
   "notes": [
-    "修复自动更新检查在部分网络下一直不弹窗的问题：改为并行请求多个镜像（jsdelivr fastly、gh-proxy、ghproxy、raw 直连），6 秒内取最快结果，不再被单个不可达地址卡住",
-    "打开启动器时即开始拉取 latest.json，等待 10 秒后直接使用结果弹窗；休眠恢复后同样重新检查",
-    "检查失败时写入启动日志（self-update），便于排查网络原因"
+    "修复从 CurseForge 搜索结果打开模组详情时误用 Modrinth 接口导致的 HTTP 404；文件列表与前置依赖解析现在跟随项目来源",
+    "安装版本时实例名称输入框默认留空，直接输入即可自定义实例名，留空则按版本与加载器自动命名",
+    "修复多处文字溢出容器：输入框、下拉框不再撑破所在卡片，按钮与标签超长文字自动省略，说明文字强制折行；下拉菜单不会超出窗口边缘"
   ],
-  "url": "https://github.com/weiwei-somebody/WCL/releases/download/v0.3.1/WCL-0.3.1.exe",
-  "sha256": "25f22baf547d3d7f95a0ddc030b0c2831a6ff8cc8c71bf3f75675abe4f51b125",
-  "size": 96505412
+  "url": "https://github.com/weiwei-somebody/WCL/releases/download/v0.3.2/WCL-0.3.2.exe",
+  "sha256": "2aac03cc0acde9fab89280ba45883611a45cf9a24ff2167ea09fe3bd4d046b82",
+  "size": 96504556
 }

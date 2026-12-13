@@ -18,12 +18,14 @@ const emit = defineEmits<{ 'update:modelValue': [string] }>()
 .text-input {
   height: var(--control-h);
   width: 100%;
-  min-width: 140px;
+  max-width: 100%;
+  min-width: 0;
   padding: 0 var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface-2);
   color: var(--text);
+  text-overflow: ellipsis;
   transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
 

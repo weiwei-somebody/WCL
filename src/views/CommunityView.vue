@@ -485,6 +485,7 @@ onMounted(async () => {
 
 .entry-title {
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .entry-desc {

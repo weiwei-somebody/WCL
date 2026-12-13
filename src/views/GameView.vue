@@ -90,7 +90,7 @@ async function toggleFavorite(id: string) {
 
 function openInstall(version: RemoteVersion) {
   target.value = version
-  instName.value = version.id
+  instName.value = ''
   loader.value = ''
   loaderVersion.value = ''
   loaderVersions.value = []
@@ -143,7 +143,7 @@ function confirmInstall() {
   if (!target.value) return
   const opts: InstallOptions = {}
   const name = instName.value.trim()
-  if (name && name !== target.value.id) opts.instanceName = name
+  if (name) opts.instanceName = name
   if (loader.value) {
     opts.loader = loader.value
     if (loaderVersion.value) opts.loaderVersion = loaderVersion.value
@@ -350,7 +350,7 @@ onMounted(async () => {
     <p class="page-note">基于 Minecraft {{ target?.id }} 创建实例；可直接选择 Forge / Fabric / Quilt / NeoForge 加载器。</p>
     <label class="form-row">
       <span class="form-label">实例名称</span>
-      <TextInput v-model="instName" placeholder="实例名称" />
+      <TextInput v-model="instName" :placeholder="`留空自动命名（如 ${target?.id ?? '版本名'}-fabric）`" />
     </label>
     <label class="form-row">
       <span class="form-label">模组加载器</span>

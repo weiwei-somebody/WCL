@@ -191,7 +191,7 @@ export const useCommunityStore = defineStore('community', {
       if (!this.project) return
       this.loadingFiles = true
       try {
-        this.projectFiles = await communityFiles('modrinth', this.project.projectId, this.fileFilter)
+        this.projectFiles = await communityFiles(this.project.source, this.project.projectId, this.fileFilter)
         void this.loadDepTitles()
       } catch (error) {
         this.error = errText(error)
@@ -224,6 +224,7 @@ export const useCommunityStore = defineStore('community', {
      * 版本+加载器条件下取该项目最新的兼容文件，边展开边去重防止循环依赖。
      */
     async resolvePlan(file: CommunityFile): Promise<ResolvedPlan> {
+      const source = file.source ?? this.project?.source ?? 'modrinth'
       const rows: PlanRow[] = [{ file, name: this.depTitle(file.projectId), dependency: false }]
       const seen = new Set<string>()
       if (file.projectId) seen.add(file.projectId)
@@ -237,7 +238,7 @@ export const useCommunityStore = defineStore('community', {
         if (!key || seen.has(key)) continue
         seen.add(key)
         let resolved: CommunityFile | null = null
-        if (dep.fileId) {
+        if (dep.fileId && source === 'modrinth') {
           try {
             resolved = await fetchModrinthVersionById(dep.fileId)
           } catch {
@@ -246,7 +247,7 @@ export const useCommunityStore = defineStore('community', {
         }
         if (!resolved && dep.projectId) {
           try {
-            const list = await communityFiles('modrinth', dep.projectId, this.fileFilter)
+            const list = await communityFiles(source, dep.projectId, this.fileFilter)
             resolved = list[0] ?? null
           } catch {
             resolved = null

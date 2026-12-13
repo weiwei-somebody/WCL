@@ -27,11 +27,12 @@ function place() {
   const height = Math.min(props.options.length * 30 + 10, 240)
   const below = box.bottom + 6
   const top = below + height > window.innerHeight - 8 ? Math.max(8, box.top - height - 6) : below
+  const width = Math.min(Math.max(box.width, 180), Math.max(180, window.innerWidth - 16))
   menuStyle.value = {
     position: 'fixed',
     top: `${top}px`,
-    left: `${box.left}px`,
-    width: `${Math.max(box.width, 180)}px`,
+    left: `${Math.min(Math.max(8, box.left), Math.max(8, window.innerWidth - width - 8))}px`,
+    width: `${width}px`,
     maxHeight: `${height}px`
   }
 }
@@ -100,6 +101,7 @@ onBeforeUnmount(() => {
 .pick-root {
   display: inline-flex;
   min-width: 0;
+  max-width: 100%;
 }
 
 .pick {
@@ -107,8 +109,8 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: var(--space-2);
   height: var(--control-h);
-  min-width: 160px;
-  max-width: 280px;
+  min-width: 0;
+  max-width: min(280px, 100%);
   padding: 0 var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
